@@ -10,6 +10,11 @@
 
   <ItemGroup>
     <ProjectReference Include="LibreriaBancoFinal\LibreriaBancoFinal.csproj" />
+    <!-- Excluir los archivos de la biblioteca del proyecto principal -->
+	<Compile Remove="LibreriaBancoFinal\**\*.cs" />
+	<Page Remove="LibreriaBancoFinal\**\*.xaml" />
+	<ApplicationDefinition Remove="LibreriaBancoFinal\**\*.xaml" />
+	<EmbeddedResource Remove="LibreriaBancoFinal\**\*" />
   </ItemGroup>
 
 </Project>
