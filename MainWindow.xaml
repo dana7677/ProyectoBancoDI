@@ -6,9 +6,13 @@
         xmlns:local="clr-namespace:ProyectoBanco"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        <TextBlock Text="Tu mama"/>
-		<button content="Hoal" ></button>
 
-    </Grid>
+    <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Button Content="Ok" Width="300" Name="btnInicio" Click="btnInicio_Click"/>
+
+    </StackPanel>
+        
+     
+
+
 </Window>

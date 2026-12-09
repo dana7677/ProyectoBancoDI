@@ -16,9 +16,27 @@ namespace ProyectoBanco
     /// </summary>
     public partial class MainWindow : Window
     {
+        bool condAbrirregistro=true;
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void btnInicio_Click(object sender, RoutedEventArgs e)
+        {
+
+            if (condAbrirregistro == true) 
+            {
+                VentanaPrincipal ventana = new VentanaPrincipal();
+
+                ventana.Show();
+
+                this.Close();
+            }
+            else 
+            {
+                MessageBox.Show("Error al entrar", "error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
     }
 }
