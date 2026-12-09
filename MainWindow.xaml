@@ -8,7 +8,7 @@
         Title="MainWindow" Height="450" Width="800">
 
     <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
-        <Button Content="Ok" Width="300" Name="btnInicio" Click="btnInicio_Click"/>
+        <Button Content="No Ok" Width="300" Name="btnInicio" Click="btnInicio_Click"/>
 
     </StackPanel>
         
