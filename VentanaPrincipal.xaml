@@ -26,8 +26,26 @@
                     
                 </StackPanel>
                 <StackPanel Orientation="Vertical" Width="150" Background="Brown">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="80"/>
+                            <RowDefinition Height="80"/>
+                            <RowDefinition Height="80"/>
+                            <RowDefinition Height="80"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <libs:BotonVentanas Texto="Transferencias" Grid.Row="0" Name="btnTransferencias"/>
+                        <libs:BotonVentanas Texto="Recibos" Grid.Row="1" Name="btnRecibos"/>
+                        <libs:BotonVentanas Texto="Prestamos" Grid.Row="2" Name="btnPrestamos"/>
+                        <libs:BotonVentanas Texto="Ayuda" Grid.Row="3" Name="btnAyudas"/>
+                        
+                    </Grid>
 
-                   
+
+
                 </StackPanel>
             </StackPanel>
             
