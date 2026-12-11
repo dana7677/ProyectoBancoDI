@@ -101,7 +101,8 @@
 
 
                 <!-- SALIR -->
-                <libs:BotonVentanas
+                
+                <libs:BotonVentanasSalir
                     Grid.Row="4"
                     Texto="Salir"
                     Margin="0,8"

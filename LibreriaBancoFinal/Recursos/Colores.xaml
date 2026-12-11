@@ -66,8 +66,8 @@
         <SolidColorBrush x:Key="ColorSombra" Color="#263445"/>
 
         <!-- COLOR PARA HOVER DEL BOTÓN SALIR -->
-        <Color x:Key="ColorHoverSalir">#D9534F</Color>
-
+        <SolidColorBrush x:Key="ColorHoverSalir" Color="#D9534F"/>
+       
 
 
 </ResourceDictionary>
