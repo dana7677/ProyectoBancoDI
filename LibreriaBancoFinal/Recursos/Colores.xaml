@@ -1,0 +1,73 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+        <!-- =============================== -->
+        <!-- COLORES PRINCIPALES             -->
+        <!-- =============================== -->
+
+        <SolidColorBrush x:Key="ColorPrincipal" Color="#142D4E"/>
+        <SolidColorBrush x:Key="ColorSecundario" Color="#1D4E75"/>
+        <SolidColorBrush x:Key="ColorAcento" Color="#20B8A6"/>
+
+
+        <!-- =============================== -->
+        <!-- FONDOS                          -->
+        <!-- =============================== -->
+
+        <SolidColorBrush x:Key="ColorFondo" Color="#F4F7FA"/>
+        <SolidColorBrush x:Key="ColorSuperficie" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="ColorFondoAlternativo" Color="#EDF3F8"/>
+
+
+        <!-- =============================== -->
+        <!-- BOTONES                         -->
+        <!-- =============================== -->
+
+        <SolidColorBrush x:Key="ColorBotonNormal" Color="#1D4E75"/>
+        <SolidColorBrush x:Key="ColorBotonHover" Color="#20B8A6"/>
+        <SolidColorBrush x:Key="ColorBotonPulsado" Color="#168F83"/>
+        <SolidColorBrush x:Key="ColorBotonDeshabilitado" Color="#DCE3EA"/>
+        <SolidColorBrush x:Key="ColorBordeBoton" Color="#3B6685"/>
+
+
+        <!-- =============================== -->
+        <!-- TEXTOS Y BORDES                 -->
+        <!-- =============================== -->
+
+        <SolidColorBrush x:Key="ColorTexto" Color="#263445"/>
+        <SolidColorBrush x:Key="ColorTextoSecundario" Color="#64748B"/>
+        <SolidColorBrush x:Key="ColorTextoClaro" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="ColorBorde" Color="#DCE3EA"/>
+
+
+        <!-- =============================== -->
+        <!-- TABLAS Y MOVIMIENTOS             -->
+        <!-- =============================== -->
+
+        <SolidColorBrush x:Key="ColorCabeceraTabla" Color="#E4EEF7"/>
+        <SolidColorBrush x:Key="ColorFilaTabla" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="ColorFilaAlternativa" Color="#F4F7FA"/>
+        <SolidColorBrush x:Key="ColorSeparador" Color="#DCE3EA"/>
+
+
+        <!-- =============================== -->
+        <!-- ESTADOS FINANCIEROS             -->
+        <!-- =============================== -->
+
+        <SolidColorBrush x:Key="ColorIngreso" Color="#159B76"/>
+        <SolidColorBrush x:Key="ColorGasto" Color="#D94B4B"/>
+        <SolidColorBrush x:Key="ColorAviso" Color="#E5A329"/>
+
+
+        <!-- =============================== -->
+        <!-- SOMBRAS                         -->
+        <!-- =============================== -->
+
+        <SolidColorBrush x:Key="ColorSombra" Color="#263445"/>
+
+        <!-- COLOR PARA HOVER DEL BOTÓN SALIR -->
+        <Color x:Key="ColorHoverSalir">#D9534F</Color>
+
+
+
+</ResourceDictionary>

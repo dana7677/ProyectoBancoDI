@@ -1,56 +1,134 @@
 ﻿<Window x:Class="ProyectoBanco.VentanaPrincipal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ProyectoBanco"
         xmlns:libs="clr-namespace:LibreriaBancoFinal;assembly=LibreriaBancoFinal"
-        mc:Ignorable="d"
-        Title="VentanaPrincipal" Height="450" Width="800">
+        Title="VentanaPrincipal"
+        MinWidth="800"
+        MinHeight="450"
+        Width="1100"
+        Height="650"
+        WindowStartupLocation="CenterScreen">
 
-    <StackPanel>
-        <StackPanel Width="800" Background="Aqua">
-            <DockPanel Height="80">
-                <StackPanel Background="Aquamarine" Width="100"  DockPanel.Dock="Left">
+    <Grid>
 
-                </StackPanel>
-                <StackPanel Background="Green" Width="150"  DockPanel.Dock="Right">
+        <!-- DISTRIBUCIÓN PRINCIPAL -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-                </StackPanel>
-                <StackPanel Background="Red" Width="550">
-
-                </StackPanel>
-            </DockPanel>
-            <StackPanel Height="355" Background="Azure" Orientation="Horizontal">
-                <StackPanel Width="650">
-                    
-                </StackPanel>
-                <StackPanel Orientation="Vertical" Width="150" Background="Brown">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="80"/>
-                            <RowDefinition Height="80"/>
-                            <RowDefinition Height="80"/>
-                            <RowDefinition Height="80"/>
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        
-                        <libs:BotonVentanas Texto="Transferencias" Grid.Row="0" Name="btnTransferencias"/>
-                        <libs:BotonVentanas Texto="Recibos" Grid.Row="1" Name="btnRecibos"/>
-                        <libs:BotonVentanas Texto="Prestamos" Grid.Row="2" Name="btnPrestamos"/>
-                        <libs:BotonVentanas Texto="Ayuda" Grid.Row="3" Name="btnAyudas"/>
-                        
-                    </Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="15*"/>
+            <ColumnDefinition Width="85*"/>
+        </Grid.ColumnDefinitions>
 
 
+        <!-- ============================== -->
+        <!--           CABECERA             -->
+        <!-- ============================== -->
 
-                </StackPanel>
-            </StackPanel>
-            
-            
-        </StackPanel>
+        <!-- Cabecera lateral -->
+        <Border Grid.Row="0"
+                Grid.Column="0"
+                Background="#162F50"/>
 
-    </StackPanel>
+        <!-- Cabecera principal -->
+        <Grid Grid.Row="0"
+              Grid.Column="1"
+              Background="White">
+
+            <Border Width="150"
+                    HorizontalAlignment="Right"
+                    Background="#20B5A5"/>
+
+        </Grid>
+
+
+        <!-- ============================== -->
+        <!--          MENÚ LATERAL          -->
+        <!-- ============================== -->
+
+        <Border Grid.Row="1"
+                Grid.Column="0"
+                Background="#162F50">
+
+            <Grid Margin="12,10">
+
+                <!-- Cinco filas con el mismo tamaño -->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+
+                <!-- TRANSFERENCIAS -->
+                <libs:BotonVentanas
+                    Grid.Row="0"
+                    Texto="Transferencias"
+                    Margin="0,8"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+
+
+                <!-- RECIBOS -->
+                <libs:BotonVentanas
+                    Grid.Row="1"
+                    Texto="Recibos"
+                    Margin="0,8"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+
+
+                <!-- PRÉSTAMOS -->
+                <libs:BotonVentanas
+                    Grid.Row="2"
+                    Texto="Préstamos"
+                    Margin="0,8"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+
+
+                <!-- AYUDA -->
+                <libs:BotonVentanas
+                    Grid.Row="3"
+                    Texto="Ayuda"
+                    Margin="0,8"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+
+
+                <!-- SALIR -->
+                <libs:BotonVentanas
+                    Grid.Row="4"
+                    Texto="Salir"
+                    Margin="0,8"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+
+            </Grid>
+
+        </Border>
+
+
+        <!-- ============================== -->
+        <!--       CONTENIDO PRINCIPAL      -->
+        <!-- ============================== -->
+
+        <Border Grid.Row="1"
+                Grid.Column="1"
+                Background="#F3F7FB">
+
+            <Grid Name="ContenedorContenido">
+
+                <!-- Aquí cargaremos los diferentes menús -->
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
 </Window>

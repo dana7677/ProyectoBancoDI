@@ -10,102 +10,168 @@
 
     <UserControl.Resources>
 
-        <Style x:Key="btnConEstilo" TargetType="Button">
+        <ResourceDictionary>
 
-            <Setter Property="Width" Value="100"/>
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="BorderThickness" Value="4"/>
-            <Setter Property="BorderBrush" Value="Aquamarine"/>
-            <Setter Property="Background" Value="Aqua"/>
+            <!-- Diccionario de colores -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/LibreriaBancoFinal;component/Recursos/Colores.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
 
-            <Setter Property="Template">
-                <Setter.Value>
+            <!-- ESTILO DEL BOTÓN -->
+            <Style x:Key="btnConEstilo" TargetType="Button">
 
-                    <ControlTemplate TargetType="Button">
+                <!-- Dimensiones -->
+                <Setter Property="Height" Value="65"/>
+                <Setter Property="MinWidth" Value="100"/>
+                <Setter Property="MaxWidth" Value="220"/>
 
-                        <Border Background="{TemplateBinding Background}"
-                                CornerRadius="10"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}">
+                <!-- Apariencia -->
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Background" Value="{StaticResource ColorBotonNormal}"/>
+                <Setter Property="Foreground" Value="{StaticResource ColorTextoClaro}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource ColorBordeBoton}"/>
+                <Setter Property="BorderThickness" Value="1.5"/>
 
-                            <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                RenderTransformOrigin="0.5,0.5">
+                <!-- Tipografía -->
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="FontWeight" Value="Medium"/>
 
-                                <ContentPresenter.RenderTransform>
-                                    <ScaleTransform x:Name="escala"
-                                                    ScaleX="1"
-                                                    ScaleY="1"/>
-                                </ContentPresenter.RenderTransform>
+                <!-- Plantilla -->
+                <Setter Property="Template">
+                    <Setter.Value>
 
-                            </ContentPresenter>
+                        <ControlTemplate TargetType="Button">
 
-                        </Border>
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="10">
 
-                        <ControlTemplate.Triggers>
+                                <!-- Sombra -->
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#263445"
+                                                      BlurRadius="10"
+                                                      ShadowDepth="3"
+                                                      Opacity="0.20"
+                                                      Direction="270"/>
+                                </Border.Effect>
 
-                            <Trigger Property="IsMouseOver" Value="True">
+                                <!-- Texto y animación -->
+                                <ContentPresenter
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Margin="8"
+                                    TextBlock.Foreground="{TemplateBinding Foreground}"
+                                    TextBlock.FontSize="{TemplateBinding FontSize}"
+                                    TextBlock.FontWeight="{TemplateBinding FontWeight}"
+                                    TextBlock.TextAlignment="Center"
+                                    RecognizesAccessKey="True"
+                                    RenderTransformOrigin="0.5,0.5">
 
-                                <Setter Property="Background"
-                                        Value="Aquamarine"/>
+                                    <ContentPresenter.RenderTransform>
+                                        <ScaleTransform x:Name="escala"
+                                                        ScaleX="1"
+                                                        ScaleY="1"/>
+                                    </ContentPresenter.RenderTransform>
 
-                                <Trigger.EnterActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
+                                </ContentPresenter>
 
-                                            <DoubleAnimation
-                                                Storyboard.TargetName="escala"
-                                                Storyboard.TargetProperty="ScaleX"
-                                                To="1.3"
-                                                Duration="0:0:0.13"/>
+                            </Border>
 
-                                            <DoubleAnimation
-                                                Storyboard.TargetName="escala"
-                                                Storyboard.TargetProperty="ScaleY"
-                                                To="1.3"
-                                                Duration="0:0:0.13"/>
+                            <!-- ANIMACIONES Y ESTADOS -->
+                            <ControlTemplate.Triggers>
 
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.EnterActions>
+                                <!-- Ratón encima -->
+                                <Trigger Property="IsMouseOver" Value="True">
 
-                                <Trigger.ExitActions>
-                                    <BeginStoryboard>
-                                        <Storyboard>
+                                    <Setter Property="Background"
+                                            Value="{StaticResource ColorBotonHover}"/>
 
-                                            <DoubleAnimation
-                                                Storyboard.TargetName="escala"
-                                                Storyboard.TargetProperty="ScaleX"
-                                                To="1"
-                                                Duration="0:0:0.13"/>
+                                    <Setter Property="BorderBrush"
+                                            Value="{StaticResource ColorAcento}"/>
 
-                                            <DoubleAnimation
-                                                Storyboard.TargetName="escala"
-                                                Storyboard.TargetProperty="ScaleY"
-                                                To="1"
-                                                Duration="0:0:0.13"/>
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
 
-                                        </Storyboard>
-                                    </BeginStoryboard>
-                                </Trigger.ExitActions>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="escala"
+                                                    Storyboard.TargetProperty="ScaleX"
+                                                    To="1.1"
+                                                    Duration="0:0:0.13"/>
 
-                            </Trigger>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="escala"
+                                                    Storyboard.TargetProperty="ScaleY"
+                                                    To="1.1"
+                                                    Duration="0:0:0.13"/>
 
-                        </ControlTemplate.Triggers>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
 
-                    </ControlTemplate>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
 
-                </Setter.Value>
-            </Setter>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="escala"
+                                                    Storyboard.TargetProperty="ScaleX"
+                                                    To="1"
+                                                    Duration="0:0:0.13"/>
 
-        </Style>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="escala"
+                                                    Storyboard.TargetProperty="ScaleY"
+                                                    To="1"
+                                                    Duration="0:0:0.13"/>
+
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+
+                                </Trigger>
+
+                                <!-- Botón pulsado -->
+                                <Trigger Property="IsPressed" Value="True">
+
+                                    <Setter Property="Background"
+                                            Value="{StaticResource ColorBotonPulsado}"/>
+
+                                </Trigger>
+
+                                <!-- Botón deshabilitado -->
+                                <Trigger Property="IsEnabled" Value="False">
+
+                                    <Setter Property="Background"
+                                            Value="{StaticResource ColorBotonDeshabilitado}"/>
+
+                                    <Setter Property="Foreground"
+                                            Value="{StaticResource ColorTextoSecundario}"/>
+
+                                    <Setter Property="Opacity" Value="0.7"/>
+
+                                </Trigger>
+
+                            </ControlTemplate.Triggers>
+
+                        </ControlTemplate>
+
+                    </Setter.Value>
+                </Setter>
+
+            </Style>
+
+        </ResourceDictionary>
 
     </UserControl.Resources>
 
+    <!-- BOTÓN DE NAVEGACIÓN -->
     <Button Style="{StaticResource btnConEstilo}"
             Content="{Binding Texto,
-                RelativeSource={RelativeSource AncestorType={x:Type local:BotonVentanas}}}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                RelativeSource={RelativeSource AncestorType={x:Type local:BotonVentanas}}}"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Center"
+            Margin="5"/>
 
 </UserControl>

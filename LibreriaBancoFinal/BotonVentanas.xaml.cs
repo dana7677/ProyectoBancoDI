@@ -21,7 +21,6 @@ namespace LibreriaBancoFinal
         {
             InitializeComponent();
         }
-
         public string Texto
         {
             get { return (string)GetValue(TextoProperty); }
@@ -35,6 +34,7 @@ namespace LibreriaBancoFinal
                 typeof(BotonVentanas),
                 new PropertyMetadata("Prueba"));
     }
+
 }
 
 
