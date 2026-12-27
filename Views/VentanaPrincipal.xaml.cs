@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ProyectoBanco.Controllers;
+using ProyectoBanco.Navigation;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,16 +14,41 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace ProyectoBanco
+namespace ProyectoBanco.Views
 {
     /// <summary>
     /// Lógica de interacción para VentanaPrincipal.xaml
     /// </summary>
-    public partial class VentanaPrincipal : Window
-    {
-        public VentanaPrincipal()
+        public partial class VentanaPrincipal : Window
         {
-            InitializeComponent();
+            private NavegacionController _controlador;
+
+            public VentanaPrincipal()
+            {
+                InitializeComponent();
+
+                _controlador = new NavegacionController();
+            }
+
+            private void Recibos_Click(object sender, RoutedEventArgs e)
+            {
+                _controlador.Navegar(Rutas.Recibos, this);
+            }
+
+            private void Transferencias_Click(object sender, RoutedEventArgs e)
+            {
+                _controlador.Navegar(Rutas.Transferencias, this);
+            }
+
+            private void Prestamos_Click(object sender, RoutedEventArgs e)
+            {
+                _controlador.Navegar(Rutas.Prestamos, this);
+            }
+
+            private void Ayuda_Click(object sender, RoutedEventArgs e)
+            {
+                _controlador.Navegar(Rutas.Ayuda, this);
+            }
         }
-    }
+    
 }
