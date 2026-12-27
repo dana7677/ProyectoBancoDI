@@ -1,4 +1,4 @@
-﻿<Window x:Class="ProyectoBanco.VentanaPrincipal"
+﻿<Window x:Class="ProyectoBanco.Views.VentanaPrincipal"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:libs="clr-namespace:LibreriaBancoFinal;assembly=LibreriaBancoFinal"

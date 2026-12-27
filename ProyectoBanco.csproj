@@ -17,4 +17,10 @@
 	<EmbeddedResource Remove="LibreriaBancoFinal\**\*" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Models\" />
+    <Folder Include="Controllers\" />
+    <Folder Include="Navigation\" />
+  </ItemGroup>
+
 </Project>
