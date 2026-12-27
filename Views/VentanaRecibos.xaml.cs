@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ProyectoBanco.Controllers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,9 +20,28 @@ namespace ProyectoBanco.Views
     /// </summary>
     public partial class VentanaRecibos : Window
     {
+        private NavegacionController _controlador;
+
         public VentanaRecibos()
         {
             InitializeComponent();
+
+            _controlador = new NavegacionController();
+        }
+
+        private void Volver_Click(object sender, RoutedEventArgs e)
+        {
+            _controlador.Volver(this);
+        }
+
+        private void CrearInforme_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(
+                "Aquí generaremos el informe PDF de recibos.",
+                "Informe de recibos",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
     }
+
 }

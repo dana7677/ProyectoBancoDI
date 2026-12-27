@@ -1,0 +1,90 @@
+﻿<UserControl x:Class="LibreriaBancoFinal.BotonVolver"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="80"
+             Height="65">
+
+    <Button x:Name="BtnVolver"
+            Background="Transparent"
+            BorderThickness="0"
+            Cursor="Hand"
+            ToolTip="Volver al menú principal"
+            Focusable="True">
+
+        <Button.Template>
+            <ControlTemplate TargetType="Button">
+
+                <Border x:Name="Fondo"
+                        Background="#243F60"
+                        CornerRadius="10">
+
+                    <Image Source="/LibreriaBancoFinal;component/Images/flecha_volver.png"
+                           Width="60"
+                           Height="50"
+                           Stretch="Uniform"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                </Border>
+
+                <ControlTemplate.Triggers>
+
+                    <!-- HOVER -->
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Trigger.EnterActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <ColorAnimation
+                                        Storyboard.TargetName="Fondo"
+                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                        To="#20B5A5"
+                                        Duration="0:0:0.18"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </Trigger.EnterActions>
+
+                        <Trigger.ExitActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <ColorAnimation
+                                        Storyboard.TargetName="Fondo"
+                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                        To="#243F60"
+                                        Duration="0:0:0.18"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </Trigger.ExitActions>
+                    </Trigger>
+
+                    <!-- AL PULSAR -->
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="Fondo"
+                                Property="Background"
+                                Value="#168F83"/>
+                    </Trigger>
+
+                    <!-- AL RECIBIR EL FOCO -->
+                    <Trigger Property="IsKeyboardFocused" Value="True">
+                        <Setter TargetName="Fondo"
+                                Property="BorderBrush"
+                                Value="#FFFFFF"/>
+                        <Setter TargetName="Fondo"
+                                Property="BorderThickness"
+                                Value="2"/>
+                    </Trigger>
+
+                    <!-- DESHABILITADO -->
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter TargetName="Fondo"
+                                Property="Opacity"
+                                Value="0.4"/>
+                    </Trigger>
+
+                </ControlTemplate.Triggers>
+
+            </ControlTemplate>
+        </Button.Template>
+
+    </Button>
+
+</UserControl>

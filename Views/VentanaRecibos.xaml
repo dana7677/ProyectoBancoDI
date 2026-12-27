@@ -4,9 +4,91 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ProyectoBanco.Views"
+        xmlns:libs="clr-namespace:LibreriaBancoFinal;assembly=LibreriaBancoFinal"
         mc:Ignorable="d"
-        Title="VentanaRecibos" Height="450" Width="800">
+        Title="VentanaRecibos"   
+        MinWidth="800"
+        MinHeight="450"
+        Width="1100"
+        Height="650"
+        WindowStartupLocation="CenterScreen">
     <Grid>
-        
+
+        <!-- DISTRIBUCIÓN PRINCIPAL -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="15*"/>
+            <ColumnDefinition Width="85*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <!-- CABECERA -->
+        <!-- CABECERA LATERAL CON BOTÓN VOLVER -->
+        <Border Grid.Row="0"
+            Grid.Column="0"
+            Background="#162F50">
+
+            <libs:BotonVolver
+            Width="65"
+            Height="50"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Margin="15,0,0,0"
+            Click="Volver_Click"/>
+
+        </Border>
+
+        <Grid Grid.Row="0"
+              Grid.Column="1"
+              Background="White">
+
+            <Border Width="150"
+                    HorizontalAlignment="Right"
+                    Background="#20B5A5"/>
+
+        </Grid>
+
+
+        <!-- PANEL LATERAL DE ACCIONES -->
+        <Border Grid.Row="1"
+                Grid.Column="0"
+                Background="#162F50">
+
+            <Grid Margin="12,10">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- CREAR INFORME -->
+                <libs:BotonVentanas
+                    Grid.Row="0"
+                    Texto="Crear &#10; informe"
+                    Margin="0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+
+            </Grid>
+
+        </Border>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <Border Grid.Row="1"
+                Grid.Column="1"
+                Background="#F3F7FB">
+
+            <Grid Name="ContenedorContenido">
+
+                <!-- Aquí construiremos la tabla de recibos -->
+
+            </Grid>
+
+        </Border>
+
     </Grid>
 </Window>
