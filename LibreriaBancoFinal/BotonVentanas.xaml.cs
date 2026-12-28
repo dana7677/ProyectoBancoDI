@@ -21,6 +21,8 @@ namespace LibreriaBancoFinal
         {
             InitializeComponent();
         }
+
+        // PROPIEDAD TEXTO
         public string Texto
         {
             get { return (string)GetValue(TextoProperty); }
@@ -33,9 +35,15 @@ namespace LibreriaBancoFinal
                 typeof(string),
                 typeof(BotonVentanas),
                 new PropertyMetadata("Prueba"));
+
+        // EVENTO CLICK
+        public event RoutedEventHandler Click;
+
+        private void BotonInterno_Click(object sender, RoutedEventArgs e)
+        {
+            Click?.Invoke(this, e);
+        }
     }
-
 }
-
 
 

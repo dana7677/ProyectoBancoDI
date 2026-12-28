@@ -168,10 +168,11 @@
 
     <!-- BOTÓN DE NAVEGACIÓN -->
     <Button Style="{StaticResource btnConEstilo}"
-            Content="{Binding Texto,
-                RelativeSource={RelativeSource AncestorType={x:Type local:BotonVentanas}}}"
-            HorizontalAlignment="Stretch"
-            VerticalAlignment="Center"
-            Margin="5"/>
+        Content="{Binding Texto,
+            RelativeSource={RelativeSource AncestorType={x:Type local:BotonVentanas}}}"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Center"
+        Margin="5"
+        Click="BotonInterno_Click"/>
 
 </UserControl>

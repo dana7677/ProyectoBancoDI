@@ -49,6 +49,13 @@ namespace ProyectoBanco.Views
             {
                 _controlador.Navegar(Rutas.Ayuda, this);
             }
-        }
+        private void Salir_Click(object sender, RoutedEventArgs e)
+            {
+                //Cerrar la aplicación
+                Application.Current.Shutdown();
+                //Cerrar Actual
+                //this.Close();
+            }
+    }
     
 }

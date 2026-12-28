@@ -73,7 +73,8 @@
                     Texto="Transferencias"
                     Margin="0,8"
                     HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"/>
+                    VerticalAlignment="Stretch"
+                    Click="Transferencias_Click"/>
 
 
                 <!-- RECIBOS -->
@@ -82,7 +83,8 @@
                     Texto="Recibos"
                     Margin="0,8"
                     HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"/>
+                    VerticalAlignment="Stretch"
+                    Click="Recibos_Click"/>
 
 
                 <!-- PRÉSTAMOS -->
@@ -91,7 +93,8 @@
                     Texto="Préstamos"
                     Margin="0,8"
                     HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"/>
+                    VerticalAlignment="Stretch"
+                    Click="Prestamos_Click"/>
 
 
                 <!-- AYUDA -->
@@ -100,7 +103,8 @@
                     Texto="Ayuda"
                     Margin="0,8"
                     HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"/>
+                    VerticalAlignment="Stretch"
+                    Click="Ayuda_Click"/>
 
 
                 <!-- SALIR -->
@@ -110,7 +114,8 @@
                     Texto="Salir"
                     Margin="0,8"
                     HorizontalAlignment="Stretch"
-                    VerticalAlignment="Stretch"/>
+                    VerticalAlignment="Stretch"
+                    Click="Salir_Click"/>
 
             </Grid>
 

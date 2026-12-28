@@ -15,15 +15,14 @@ using System.Windows.Shapes;
 
 namespace LibreriaBancoFinal
 {
-    /// <summary>
-    /// Lógica de interacción para BotonVentanasSalir.xaml
-    /// </summary>
     public partial class BotonVentanasSalir : UserControl
     {
         public BotonVentanasSalir()
         {
             InitializeComponent();
         }
+
+        // PROPIEDAD TEXTO
         public string Texto
         {
             get { return (string)GetValue(TextoProperty); }
@@ -36,5 +35,13 @@ namespace LibreriaBancoFinal
                 typeof(string),
                 typeof(BotonVentanasSalir),
                 new PropertyMetadata("Prueba"));
+
+        // EVENTO CLICK
+        public event RoutedEventHandler Click;
+
+        private void BotonInterno_Click(object sender, RoutedEventArgs e)
+        {
+            Click?.Invoke(this, e);
+        }
     }
 }
