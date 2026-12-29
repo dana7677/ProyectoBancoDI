@@ -5,13 +5,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:ProyectoBanco.Views"
         xmlns:libs="clr-namespace:LibreriaBancoFinal;assembly=LibreriaBancoFinal"
+        xmlns:libsControles="clr-namespace:LibreriaBancoFinal.Controles;assembly=LibreriaBancoFinal"
         mc:Ignorable="d"
-        Title="VentanaRecibos"   
+        Title="VentanaRecibos"
         MinWidth="800"
         MinHeight="450"
         Width="1100"
         Height="650"
         WindowStartupLocation="CenterScreen">
+
     <Grid>
 
         <!-- DISTRIBUCIÓN PRINCIPAL -->
@@ -25,34 +27,51 @@
             <ColumnDefinition Width="85*"/>
         </Grid.ColumnDefinitions>
 
-
-        <!-- CABECERA -->
-        <!-- CABECERA LATERAL CON BOTÓN VOLVER -->
+        <!-- CABECERA LATERAL -->
         <Border Grid.Row="0"
-            Grid.Column="0"
-            Background="#162F50">
+                Grid.Column="0"
+                Background="#162F50">
 
             <libs:BotonVolver
-            Width="65"
-            Height="50"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Center"
-            Margin="15,0,0,0"
-            Click="Volver_Click"/>
+                Width="65"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Margin="15,0,0,0"
+                Click="Volver_Click"/>
 
         </Border>
 
+        <!-- CABECERA PRINCIPAL -->
         <Grid Grid.Row="0"
-              Grid.Column="1"
-              Background="White">
+          Grid.Column="1"
+          Background="White">
 
-            <Border Width="150"
-                    HorizontalAlignment="Right"
-                    Background="#20B5A5"/>
+            <!-- SELECTOR DE CUENTA: CENTRADO -->
+            <libsControles:SelectorCuenta
+            x:Name="SelectorCuentas"
+            Width="280"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            SelectionChanged="SelectorCuentas_SelectionChanged"/>
+
+            <!-- USUARIO ACTUAL: DERECHA -->
+            <Border
+            Background="{StaticResource ColorFondoUsuario}"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Stretch"
+            Padding="15,5">
+
+                <libsControles:UsuarioActual
+                x:Name="Usuario"
+                NombreUsuario="Daniel Prieto"
+                Width="200"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"/>
+
+            </Border>
 
         </Grid>
-
-
         <!-- PANEL LATERAL DE ACCIONES -->
         <Border Grid.Row="1"
                 Grid.Column="0"
@@ -76,19 +95,19 @@
 
         </Border>
 
-
         <!-- CONTENIDO PRINCIPAL -->
         <Border Grid.Row="1"
                 Grid.Column="1"
                 Background="#F3F7FB">
 
-            <Grid Name="ContenedorContenido">
+            <Grid x:Name="ContenedorContenido">
 
-                <!-- Aquí construiremos la tabla de recibos -->
+                <!-- AQUÍ CONSTRUIREMOS LA TABLA DE RECIBOS -->
 
             </Grid>
 
         </Border>
 
     </Grid>
+
 </Window>

@@ -3,10 +3,85 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ProyectoBanco.Views"
+        xmlns:libs="clr-namespace:LibreriaBancoFinal;assembly=LibreriaBancoFinal"
+        xmlns:libsControles="clr-namespace:LibreriaBancoFinal.Controles;assembly=LibreriaBancoFinal"
         mc:Ignorable="d"
-        Title="VentanaPrestamos" Height="450" Width="800">
+        Title="VentanaPrestamos"
+        MinWidth="800"
+        MinHeight="450"
+        Width="1100"
+        Height="650"
+        WindowStartupLocation="CenterScreen">
+
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="15*"/>
+            <ColumnDefinition Width="85*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- CABECERA LATERAL -->
+        <Border Grid.Row="0" Grid.Column="0" Background="#162F50">
+            <libs:BotonVolver
+                Width="65"
+                Height="50"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Margin="15,0,0,0"
+                Click="Volver_Click"/>
+        </Border>
+
+        <!-- CABECERA PRINCIPAL -->
+        <Grid Grid.Row="0" Grid.Column="1" Background="White">
+
+            <libsControles:SelectorCuenta
+                x:Name="SelectorCuentas"
+                Width="280"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                SelectionChanged="SelectorCuentas_SelectionChanged"/>
+
+            <Border
+                Background="{StaticResource ColorFondoUsuario}"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Stretch"
+                Padding="15,5">
+
+                <libsControles:UsuarioActual
+                    x:Name="Usuario"
+                    NombreUsuario="Daniel Prieto"
+                    Width="200"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
+            </Border>
+        </Grid>
+
+        <!-- PANEL LATERAL -->
+        <Border Grid.Row="1" Grid.Column="0" Background="#162F50">
+            <Grid Margin="12,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <libs:BotonVentanas
+                    Grid.Row="0"
+                    Texto="Solicitar &#10; préstamo"
+                    Margin="0"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"/>
+            </Grid>
+        </Border>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <Border Grid.Row="1" Grid.Column="1" Background="#F3F7FB">
+            <Grid x:Name="ContenedorContenido">
+                <!-- CONTENIDO DE PRÉSTAMOS -->
+            </Grid>
+        </Border>
+
     </Grid>
 </Window>

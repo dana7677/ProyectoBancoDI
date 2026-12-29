@@ -17,9 +17,13 @@
         <SolidColorBrush x:Key="ColorFondo" Color="#F4F7FA"/>
         <SolidColorBrush x:Key="ColorSuperficie" Color="#FFFFFF"/>
         <SolidColorBrush x:Key="ColorFondoAlternativo" Color="#EDF3F8"/>
+            <!-- FONDO DE LA ZONA DEL USUARIO -->
+            <SolidColorBrush x:Key="ColorFondoUsuario" Color="#E8F4F3"/>
+            <!-- FONDO CONTROLADOR DEL USUARIO -->
+            <SolidColorBrush x:Key="ColorControlUsuario" Color="#20B5A5"/>
 
 
-        <!-- =============================== -->
+    <!-- =============================== -->
         <!-- BOTONES                         -->
         <!-- =============================== -->
 
@@ -67,7 +71,13 @@
 
         <!-- COLOR PARA HOVER DEL BOTÓN SALIR -->
         <SolidColorBrush x:Key="ColorHoverSalir" Color="#D9534F"/>
-       
+
+        <!-- SELECTOR DE CUENTA -->
+        <SolidColorBrush x:Key="ColorFondoSelector" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="ColorTextoSelector" Color="#162F50"/>
+        <SolidColorBrush x:Key="ColorBordeSelector" Color="#20B5A5"/>
+        <SolidColorBrush x:Key="ColorFondoOpcionSeleccionada" Color="#DDF3F0"/>
+
 
 
 </ResourceDictionary>

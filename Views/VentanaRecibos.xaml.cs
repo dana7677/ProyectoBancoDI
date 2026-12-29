@@ -1,4 +1,5 @@
 ﻿using ProyectoBanco.Controllers;
+using ProyectoBanco.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,28 +21,43 @@ namespace ProyectoBanco.Views
     /// </summary>
     public partial class VentanaRecibos : Window
     {
-        private NavegacionController _controlador;
+        private NavegacionController _navegacionController;
+        private RecibosController _recibosController;
 
         public VentanaRecibos()
         {
             InitializeComponent();
 
-            _controlador = new NavegacionController();
+            _navegacionController = new NavegacionController();
+            _recibosController = new RecibosController();
+
+            // Cuentas de prueba
+            var cuentas = new List<Cuenta>
+            {
+                new Cuenta(1, "Cuenta Nómina", "ES12 **** **** **** 3456", 2500, "Nómina"),
+                new Cuenta(2, "Cuenta Ahorro", "ES65 **** **** **** 7890", 5000, "Ahorro"),
+                new Cuenta(3, "Cuenta Gastos", "ES98 **** **** **** 1234", 850, "Corriente")
+            };
+
+            // Cargamos las cuentas en el selector
+            SelectorCuentas.ItemsSource = cuentas;
+
+            // Seleccionamos la primera cuenta
+            SelectorCuentas.SelectedItem = cuentas[0];
         }
 
         private void Volver_Click(object sender, RoutedEventArgs e)
         {
-            _controlador.Volver(this);
+            _navegacionController.Volver(this);
         }
 
-        private void CrearInforme_Click(object sender, RoutedEventArgs e)
+        private void SelectorCuentas_SelectionChanged(
+            object sender, SelectionChangedEventArgs e)
         {
-            MessageBox.Show(
-                "Aquí generaremos el informe PDF de recibos.",
-                "Informe de recibos",
-                MessageBoxButton.OK,
-                MessageBoxImage.Information);
+            if (SelectorCuentas.SelectedItem is Cuenta cuenta)
+            {
+                _recibosController.CambiarCuenta(cuenta);
+            }
         }
     }
-
 }

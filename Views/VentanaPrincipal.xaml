@@ -2,15 +2,13 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:libs="clr-namespace:LibreriaBancoFinal;assembly=LibreriaBancoFinal"
+        xmlns:libsControles="clr-namespace:LibreriaBancoFinal.Controles;assembly=LibreriaBancoFinal"
         Title="VentanaPrincipal"
         MinWidth="800"
         MinHeight="450"
         Width="1100"
         Height="650"
         WindowStartupLocation="CenterScreen">
-
-    
-
 
     <Grid>
 
@@ -25,39 +23,49 @@
             <ColumnDefinition Width="85*"/>
         </Grid.ColumnDefinitions>
 
-
-        <!-- ============================== -->
-        <!--           CABECERA             -->
-        <!-- ============================== -->
-
-        <!-- Cabecera lateral -->
+        <!-- CABECERA LATERAL -->
         <Border Grid.Row="0"
                 Grid.Column="0"
                 Background="#162F50"/>
 
-        <!-- Cabecera principal -->
+        <!-- CABECERA PRINCIPAL -->
         <Grid Grid.Row="0"
               Grid.Column="1"
               Background="White">
 
-            <Border Width="150"
-                    HorizontalAlignment="Right"
-                    Background="#20B5A5"/>
+            <!-- SELECTOR DE CUENTA -->
+            <libsControles:SelectorCuenta
+                x:Name="SelectorCuentas"
+                Width="280"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                SelectionChanged="SelectorCuentas_SelectionChanged"/>
+
+            <!-- USUARIO ACTUAL -->
+            <Border
+                Background="{StaticResource ColorFondoUsuario}"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Stretch"
+                Padding="15,5">
+
+                <libsControles:UsuarioActual
+                    x:Name="Usuario"
+                    NombreUsuario="Daniel Prieto"
+                    Width="200"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"/>
+
+            </Border>
 
         </Grid>
 
-
-        <!-- ============================== -->
-        <!--          MENÚ LATERAL          -->
-        <!-- ============================== -->
-
+        <!-- MENÚ LATERAL -->
         <Border Grid.Row="1"
                 Grid.Column="0"
                 Background="#162F50">
 
             <Grid Margin="12,10">
 
-                <!-- Cinco filas con el mismo tamaño -->
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
@@ -65,7 +73,6 @@
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-
 
                 <!-- TRANSFERENCIAS -->
                 <libs:BotonVentanas
@@ -76,7 +83,6 @@
                     VerticalAlignment="Stretch"
                     Click="Transferencias_Click"/>
 
-
                 <!-- RECIBOS -->
                 <libs:BotonVentanas
                     Grid.Row="1"
@@ -85,7 +91,6 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     Click="Recibos_Click"/>
-
 
                 <!-- PRÉSTAMOS -->
                 <libs:BotonVentanas
@@ -96,7 +101,6 @@
                     VerticalAlignment="Stretch"
                     Click="Prestamos_Click"/>
 
-
                 <!-- AYUDA -->
                 <libs:BotonVentanas
                     Grid.Row="3"
@@ -106,9 +110,7 @@
                     VerticalAlignment="Stretch"
                     Click="Ayuda_Click"/>
 
-
                 <!-- SALIR -->
-                
                 <libs:BotonVentanasSalir
                     Grid.Row="4"
                     Texto="Salir"
@@ -121,18 +123,14 @@
 
         </Border>
 
-
-        <!-- ============================== -->
-        <!--       CONTENIDO PRINCIPAL      -->
-        <!-- ============================== -->
-
+        <!-- CONTENIDO PRINCIPAL -->
         <Border Grid.Row="1"
                 Grid.Column="1"
                 Background="#F3F7FB">
 
-            <Grid Name="ContenedorContenido">
+            <Grid x:Name="ContenedorContenido">
 
-                <!-- Aquí cargaremos los diferentes menús -->
+                <!-- CONTENIDO PRINCIPAL DE LA APLICACIÓN -->
 
             </Grid>
 

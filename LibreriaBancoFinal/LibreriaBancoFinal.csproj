@@ -9,10 +9,14 @@
 
   <ItemGroup>
     <None Remove="Images\flecha_volver.png" />
+    <None Remove="Images\UsuarioIcono.png" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Images\flecha_volver.png">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\UsuarioIcono.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>

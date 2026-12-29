@@ -1,4 +1,5 @@
 ﻿using ProyectoBanco.Controllers;
+using ProyectoBanco.Models;
 using ProyectoBanco.Navigation;
 using System;
 using System.Collections.Generic;
@@ -28,6 +29,19 @@ namespace ProyectoBanco.Views
                 InitializeComponent();
 
                 _controlador = new NavegacionController();
+
+                var cuentas = new List<Cuenta>
+                {
+                    new Cuenta(1, "Cuenta Nómina", "ES12 **** **** **** 3456", 2500, "Nómina"),
+                    new Cuenta(2, "Cuenta Ahorro", "ES65 **** **** **** 7890", 5000, "Ahorro"),
+                    new Cuenta(3, "Cuenta Gastos", "ES98 **** **** **** 1234", 850, "Corriente")
+                };
+
+                // Cargamos las cuentas en el selector
+                SelectorCuentas.ItemsSource = cuentas;
+
+                // Seleccionamos la primera cuenta
+                SelectorCuentas.SelectedItem = cuentas[0];
             }
 
             private void Recibos_Click(object sender, RoutedEventArgs e)
@@ -49,13 +63,22 @@ namespace ProyectoBanco.Views
             {
                 _controlador.Navegar(Rutas.Ayuda, this);
             }
-        private void Salir_Click(object sender, RoutedEventArgs e)
+            private void Salir_Click(object sender, RoutedEventArgs e)
             {
-                //Cerrar la aplicación
-                Application.Current.Shutdown();
-                //Cerrar Actual
-                //this.Close();
+                    //Cerrar la aplicación
+                    Application.Current.Shutdown();
+                    //Cerrar Actual
+                    //this.Close();
             }
-    }
+            private void SelectorCuentas_SelectionChanged(
+            object sender, SelectionChangedEventArgs e)
+            {
+                if (SelectorCuentas.SelectedItem is Cuenta cuenta)
+                {
+                    // Aquí guardaremos la cuenta seleccionada
+                    // para las operaciones iniciadas desde la ventana principal.
+                }
+            }
+        }
     
 }
