@@ -30,18 +30,19 @@ namespace ProyectoBanco.Views
 
                 _controlador = new NavegacionController();
 
+            CargarCuentas();
+            }
+            private void CargarCuentas()
+            {
                 var cuentas = new List<Cuenta>
                 {
-                    new Cuenta(1, "Cuenta Nómina", "ES12 **** **** **** 3456", 2500, "Nómina"),
-                    new Cuenta(2, "Cuenta Ahorro", "ES65 **** **** **** 7890", 5000, "Ahorro"),
-                    new Cuenta(3, "Cuenta Gastos", "ES98 **** **** **** 1234", 850, "Corriente")
+                   new Cuenta(1, "Cuenta Nómina", "ES12 **** **** **** 3456", 2500, "Nómina"),
+                   new Cuenta(2, "Cuenta Ahorro", "ES65 **** **** **** 7890", 5000, "Ahorro"),
+                   new Cuenta(3, "Cuenta Gastos", "ES98 **** **** **** 1234", 850, "Corriente")
                 };
 
-                // Cargamos las cuentas en el selector
-                SelectorCuentas.ItemsSource = cuentas;
-
-                // Seleccionamos la primera cuenta
-                SelectorCuentas.SelectedItem = cuentas[0];
+                  SelectorCuentas.ItemsSource = cuentas;
+                  SelectorCuentas.SelectedItem = cuentas[0];
             }
 
             private void Recibos_Click(object sender, RoutedEventArgs e)
@@ -75,8 +76,9 @@ namespace ProyectoBanco.Views
             {
                 if (SelectorCuentas.SelectedItem is Cuenta cuenta)
                 {
-                    // Aquí guardaremos la cuenta seleccionada
-                    // para las operaciones iniciadas desde la ventana principal.
+                // Aquí guardaremos la cuenta seleccionada
+                // para las operaciones iniciadas desde la ventana principal.
+                    TxtSaldoCuenta.Text = $"Saldo: {cuenta.Saldo:N2} €";
                 }
             }
         }

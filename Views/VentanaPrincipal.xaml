@@ -29,31 +29,52 @@
                 Background="#162F50"/>
 
         <!-- CABECERA PRINCIPAL -->
-        <Grid Grid.Row="0"
-              Grid.Column="1"
-              Background="White">
 
-            <!-- SELECTOR DE CUENTA -->
-            <libsControles:SelectorCuenta
-                x:Name="SelectorCuentas"
-                Width="280"
+        <!-- CABECERA PRINCIPAL -->
+        <Grid Grid.Row="0"
+          Grid.Column="1"
+          Background="White">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- INFORMACIÓN DE CUENTA -->
+            <StackPanel Grid.Column="0"
+                Orientation="Vertical"
                 HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                SelectionChanged="SelectorCuentas_SelectionChanged"/>
+                VerticalAlignment="Center">
+
+                <!-- SELECTOR DE CUENTA -->
+                <libsControles:SelectorCuenta
+            x:Name="SelectorCuentas"
+            Width="280"
+            SelectionChanged="SelectorCuentas_SelectionChanged"/>
+
+                <!-- SALDO -->
+                <TextBlock x:Name="TxtSaldoCuenta"
+                   Text="Saldo: 2.500,00 €"
+                   FontSize="16"
+                   FontWeight="SemiBold"
+                   Foreground="#162F50"
+                   HorizontalAlignment="Center"
+                   Margin="0,3,0,0"/>
+
+            </StackPanel>
 
             <!-- USUARIO ACTUAL -->
-            <Border
-                Background="{StaticResource ColorFondoUsuario}"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Stretch"
-                Padding="15,5">
+            <Border Grid.Column="1"
+            Background="{StaticResource ColorFondoUsuario}"
+            VerticalAlignment="Stretch"
+            Padding="15,5">
 
                 <libsControles:UsuarioActual
-                    x:Name="Usuario"
-                    NombreUsuario="Daniel Prieto"
-                    Width="200"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"/>
+            x:Name="Usuario"
+            NombreUsuario="Daniel Prieto"
+            Width="200"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"/>
 
             </Border>
 
